@@ -137,6 +137,10 @@ def preprocess_text(text: str, apply_lemmatization: bool = True) -> str:
     return tokenize_and_lemmatize(cleaned, apply_lemmatization=apply_lemmatization)
 
 
+# Alias por conveniencia
+clean_text = preprocess_text
+
+
 def calculate_vocabulary_metrics(series: pd.Series) -> dict:
     """Calcula estadísticas del vocabulario: total de palabras, vocabulario único y TTR."""
     total_tokens = 0
