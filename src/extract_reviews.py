@@ -73,7 +73,6 @@ def extract_reviews_paginated(
     print(f"Iniciando extracción con lotes de {batch_size} registros...")
 
     while True:
-        # Si se especificó un límite total y ya lo alcanzamos
         if limit_total is not None and len(all_reviews) >= limit_total:
             all_reviews = all_reviews[:limit_total]
             break
@@ -117,7 +116,6 @@ def extract_reviews_paginated(
 
             offset += returned
 
-            # Guardado incremental de seguridad cada 10.000 registros
             if len(all_reviews) % 10000 == 0:
                 temp_df = pd.DataFrame(all_reviews)
                 temp_df.to_csv(output_path, index=False)
@@ -125,7 +123,6 @@ def extract_reviews_paginated(
             if offset >= total_matching:
                 break
 
-            # Pequeña pausa para no saturar la conexión
             time.sleep(0.05)
 
         except requests.RequestException as err:

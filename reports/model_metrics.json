@@ -1,0 +1,405 @@
+[
+  {
+    "accuracy": 0.4002575230101579,
+    "precision_macro": 0.1334191743367193,
+    "recall_macro": 0.3333333333333333,
+    "f1_macro": 0.19056376722748225,
+    "f1_weighted": 0.22882374433786903,
+    "per_class": {
+      "Negativa": {
+        "precision": 0.4002575230101579,
+        "recall": 1.0,
+        "f1": 0.5716913016824468,
+        "support": 16786
+      },
+      "Neutral": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 8391
+      },
+      "Positiva": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 16761
+      }
+    },
+    "representation": "-",
+    "model": "Baseline (clase mayoritaria)",
+    "train_seconds": 0.0,
+    "confusion_matrix": "cm_baseline.png"
+  },
+  {
+    "accuracy": 0.6691306213934857,
+    "precision_macro": 0.6369753759268134,
+    "recall_macro": 0.6345895341131834,
+    "f1_macro": 0.6329830550907212,
+    "f1_weighted": 0.6786175248643882,
+    "per_class": {
+      "Negativa": {
+        "precision": 0.7565359477124183,
+        "recall": 0.6895627308471345,
+        "f1": 0.7214984728542043,
+        "support": 16786
+      },
+      "Neutral": {
+        "precision": 0.36007063853517984,
+        "recall": 0.4616851388392325,
+        "f1": 0.4045953002610966,
+        "support": 8391
+      },
+      "Positiva": {
+        "precision": 0.7943195415328421,
+        "recall": 0.752520732653183,
+        "f1": 0.7728553921568627,
+        "support": 16761
+      }
+    },
+    "representation": "bow",
+    "model": "Regresión Logística",
+    "train_seconds": 6.0,
+    "confusion_matrix": "cm_bow_regresion_logistica.png"
+  },
+  {
+    "accuracy": 0.682531355810959,
+    "precision_macro": 0.6181379729499966,
+    "recall_macro": 0.6165076582357599,
+    "f1_macro": 0.6143660593292686,
+    "f1_weighted": 0.6714810296482239,
+    "per_class": {
+      "Negativa": {
+        "precision": 0.716540263216596,
+        "recall": 0.765459311330871,
+        "f1": 0.7401924073967394,
+        "support": 16786
+      },
+      "Neutral": {
+        "precision": 0.3857647814910026,
+        "recall": 0.28613991181027293,
+        "f1": 0.3285665412247691,
+        "support": 8391
+      },
+      "Positiva": {
+        "precision": 0.7521088741423911,
+        "recall": 0.7979237515661357,
+        "f1": 0.7743392293662971,
+        "support": 16761
+      }
+    },
+    "representation": "bow",
+    "model": "SVM Lineal",
+    "train_seconds": 18.6,
+    "confusion_matrix": "cm_bow_svm_lineal.png"
+  },
+  {
+    "accuracy": 0.6718489198340407,
+    "precision_macro": 0.6111450493490916,
+    "recall_macro": 0.6102691586101755,
+    "f1_macro": 0.6089379387055945,
+    "f1_weighted": 0.663453071295825,
+    "per_class": {
+      "Negativa": {
+        "precision": 0.7136452465800667,
+        "recall": 0.7396640057190516,
+        "f1": 0.726421717762696,
+        "support": 16786
+      },
+      "Neutral": {
+        "precision": 0.37881052002390914,
+        "recall": 0.30210940293171257,
+        "f1": 0.33614002519392694,
+        "support": 8391
+      },
+      "Positiva": {
+        "precision": 0.740979381443299,
+        "recall": 0.7890340671797625,
+        "f1": 0.7642520731601606,
+        "support": 16761
+      }
+    },
+    "representation": "bow",
+    "model": "Naive Bayes",
+    "train_seconds": 0.0,
+    "confusion_matrix": "cm_bow_naive_bayes.png"
+  },
+  {
+    "accuracy": 0.6750202680146884,
+    "precision_macro": 0.6475225761856781,
+    "recall_macro": 0.6446186639330683,
+    "f1_macro": 0.6420287993871185,
+    "f1_weighted": 0.6862498595639738,
+    "per_class": {
+      "Negativa": {
+        "precision": 0.7637929900703624,
+        "recall": 0.6919456690098892,
+        "f1": 0.7260963335729691,
+        "support": 16786
+      },
+      "Neutral": {
+        "precision": 0.3672236046924991,
+        "recall": 0.4924323680133476,
+        "f1": 0.42070966756605405,
+        "support": 8391
+      },
+      "Positiva": {
+        "precision": 0.8115511337941728,
+        "recall": 0.749477954775968,
+        "f1": 0.7792803970223325,
+        "support": 16761
+      }
+    },
+    "representation": "tfidf_unigram",
+    "model": "Regresión Logística",
+    "train_seconds": 3.1,
+    "confusion_matrix": "cm_tfidf_unigram_regresion_logistica.png"
+  },
+  {
+    "accuracy": 0.6883733129858363,
+    "precision_macro": 0.6272528518631121,
+    "recall_macro": 0.6257431819043587,
+    "f1_macro": 0.6246500828101514,
+    "f1_weighted": 0.6799487228198677,
+    "per_class": {
+      "Negativa": {
+        "precision": 0.7239791046452845,
+        "recall": 0.7678422494936257,
+        "f1": 0.7452658359594091,
+        "support": 16786
+      },
+      "Neutral": {
+        "precision": 0.39265917602996253,
+        "recall": 0.31235847932308425,
+        "f1": 0.3479357493694411,
+        "support": 8391
+      },
+      "Positiva": {
+        "precision": 0.7651202749140893,
+        "recall": 0.7970288168963665,
+        "f1": 0.7807486631016043,
+        "support": 16761
+      }
+    },
+    "representation": "tfidf_unigram",
+    "model": "SVM Lineal",
+    "train_seconds": 2.8,
+    "confusion_matrix": "cm_tfidf_unigram_svm_lineal.png"
+  },
+  {
+    "accuracy": 0.6719681434498546,
+    "precision_macro": 0.6007915028339338,
+    "recall_macro": 0.5683105395480257,
+    "f1_macro": 0.5264066869799294,
+    "f1_weighted": 0.6137363770822417,
+    "per_class": {
+      "Negativa": {
+        "precision": 0.6648718811595596,
+        "recall": 0.8239008697724294,
+        "f1": 0.7358927288690239,
+        "support": 16786
+      },
+      "Neutral": {
+        "precision": 0.44790547798066593,
+        "recall": 0.04969610296746514,
+        "f1": 0.08946577987556319,
+        "support": 8391
+      },
+      "Positiva": {
+        "precision": 0.6895971493615758,
+        "recall": 0.8313346459041824,
+        "f1": 0.7538615521952011,
+        "support": 16761
+      }
+    },
+    "representation": "tfidf_unigram",
+    "model": "Naive Bayes",
+    "train_seconds": 0.0,
+    "confusion_matrix": "cm_tfidf_unigram_naive_bayes.png"
+  },
+  {
+    "accuracy": 0.7012971529400543,
+    "precision_macro": 0.6654459395588731,
+    "recall_macro": 0.6649897922409549,
+    "f1_macro": 0.6632387062795353,
+    "f1_weighted": 0.7090809543179062,
+    "per_class": {
+      "Negativa": {
+        "precision": 0.775588048315321,
+        "recall": 0.7267961396401763,
+        "f1": 0.7503998031738222,
+        "support": 16786
+      },
+      "Neutral": {
+        "precision": 0.3935364906832298,
+        "recall": 0.48325586938386367,
+        "f1": 0.43380583043594545,
+        "support": 8391
+      },
+      "Positiva": {
+        "precision": 0.8272132796780685,
+        "recall": 0.7849173676988247,
+        "f1": 0.8055104852288382,
+        "support": 16761
+      }
+    },
+    "representation": "tfidf_bigram",
+    "model": "Regresión Logística",
+    "train_seconds": 5.9,
+    "confusion_matrix": "cm_tfidf_bigram_regresion_logistica.png"
+  },
+  {
+    "accuracy": 0.6938099098669465,
+    "precision_macro": 0.6349202718559931,
+    "recall_macro": 0.6349241517950351,
+    "f1_macro": 0.6344824994185833,
+    "f1_weighted": 0.6895789261039286,
+    "per_class": {
+      "Negativa": {
+        "precision": 0.736650274804744,
+        "recall": 0.7585487906588824,
+        "f1": 0.7474391711426139,
+        "support": 16786
+      },
+      "Neutral": {
+        "precision": 0.37940199335548175,
+        "recall": 0.3402455011321654,
+        "f1": 0.35875848203066096,
+        "support": 8391
+      },
+      "Positiva": {
+        "precision": 0.7887085474077534,
+        "recall": 0.8059781635940576,
+        "f1": 0.7972498450824751,
+        "support": 16761
+      }
+    },
+    "representation": "tfidf_bigram",
+    "model": "SVM Lineal",
+    "train_seconds": 5.9,
+    "confusion_matrix": "cm_tfidf_bigram_svm_lineal.png"
+  },
+  {
+    "accuracy": 0.7024178549287042,
+    "precision_macro": 0.6398281390074364,
+    "recall_macro": 0.5942419622857029,
+    "f1_macro": 0.55064281838786,
+    "f1_weighted": 0.6415115192442569,
+    "per_class": {
+      "Negativa": {
+        "precision": 0.6879146919431279,
+        "recall": 0.8647086858096033,
+        "f1": 0.7662461067412765,
+        "support": 16786
+      },
+      "Neutral": {
+        "precision": 0.5051078320090806,
+        "recall": 0.05303301156000477,
+        "f1": 0.0959879206212252,
+        "support": 8391
+      },
+      "Positiva": {
+        "precision": 0.7264618930701007,
+        "recall": 0.8649841894875008,
+        "f1": 0.7896944278010785,
+        "support": 16761
+      }
+    },
+    "representation": "tfidf_bigram",
+    "model": "Naive Bayes",
+    "train_seconds": 0.0,
+    "confusion_matrix": "cm_tfidf_bigram_naive_bayes.png"
+  },
+  {
+    "accuracy": 0.5985263961085412,
+    "precision_macro": 0.5784779919932431,
+    "recall_macro": 0.5716610507471204,
+    "f1_macro": 0.5700037400634622,
+    "f1_weighted": 0.6113335173203364,
+    "per_class": {
+      "Negativa": {
+        "precision": 0.6864726574992005,
+        "recall": 0.6394018825211486,
+        "f1": 0.6621017241911107,
+        "support": 16786
+      },
+      "Neutral": {
+        "precision": 0.3105900279353255,
+        "recall": 0.4372542009295674,
+        "f1": 0.3631954068501287,
+        "support": 8391
+      },
+      "Positiva": {
+        "precision": 0.7383712905452036,
+        "recall": 0.6383270687906449,
+        "f1": 0.6847140891491472,
+        "support": 16761
+      }
+    },
+    "representation": "glove",
+    "model": "Regresión Logística",
+    "train_seconds": 0.5,
+    "confusion_matrix": "cm_glove_regresion_logistica.png"
+  },
+  {
+    "accuracy": 0.62957222566646,
+    "precision_macro": 0.5559060637378649,
+    "recall_macro": 0.5504571896283738,
+    "f1_macro": 0.5380764569422006,
+    "f1_weighted": 0.6026989617978493,
+    "per_class": {
+      "Negativa": {
+        "precision": 0.6300569520816968,
+        "recall": 0.7645061360657691,
+        "f1": 0.6908004521720407,
+        "support": 16786
+      },
+      "Neutral": {
+        "precision": 0.3510005408328826,
+        "recall": 0.15468954832558693,
+        "f1": 0.21474067333939945,
+        "support": 8391
+      },
+      "Positiva": {
+        "precision": 0.6866606982990152,
+        "recall": 0.7321758844937652,
+        "f1": 0.7086882453151618,
+        "support": 16761
+      }
+    },
+    "representation": "glove",
+    "model": "SVM Lineal",
+    "train_seconds": 7.8,
+    "confusion_matrix": "cm_glove_svm_lineal.png"
+  },
+  {
+    "accuracy": 0.6975296866803377,
+    "precision_macro": 0.6192245347807012,
+    "recall_macro": 0.6218582064974992,
+    "f1_macro": 0.617124965006718,
+    "f1_weighted": 0.6838340651001915,
+    "per_class": {
+      "Negativa": {
+        "precision": 0.7180831149382254,
+        "recall": 0.7998331943286072,
+        "f1": 0.7567567567567568,
+        "support": 16786
+      },
+      "Neutral": {
+        "precision": 0.33914921900963774,
+        "recall": 0.24323680133476344,
+        "f1": 0.28329516274550626,
+        "support": 8391
+      },
+      "Positiva": {
+        "precision": 0.8004412703942403,
+        "recall": 0.8225046238291271,
+        "f1": 0.8113229755178908,
+        "support": 16761
+      }
+    },
+    "representation": "hf_pipeline",
+    "model": "twitter-roberta-base-sentiment-latest (pre-entrenado, n=41,938)",
+    "train_seconds": 160.4,
+    "confusion_matrix": "cm_hf_pipeline.png"
+  }
+]

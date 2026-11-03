@@ -12,7 +12,6 @@ from nltk.tokenize import word_tokenize
 import pandas as pd
 from tqdm import tqdm
 
-# Asegurar recursos de NLTK instalados
 for resource in [
     "punkt",
     "punkt_tab",
@@ -164,15 +163,36 @@ def compute_top_words(series: pd.Series, top_k: int = 15) -> list[tuple[str, int
     return counter.most_common(top_k)
 
 
+BINARY_CLASS_NAMES = {0: "Negativa", 1: "Positiva"}
+THREE_CLASS_NAMES = {0: "Negativa", 1: "Neutral", 2: "Positiva"}
+
+
+def label_to_sentiment(label: int, binary: bool) -> int:
+    """
+    Mapea las estrellas (0-4) a la etiqueta de sentimiento.
+    3 clases (por defecto): 0-1 -> Negativa (0) | 2 -> Neutral (1) | 3-4 -> Positiva (2)
+    Binario (--binary):     0-1 -> Negativa (0) | 3-4 -> Positiva (1) | 2 se descarta antes
+    """
+    if binary:
+        return 1 if label >= 3 else 0
+    if label <= 1:
+        return 0
+    if label == 2:
+        return 1
+    return 2
+
+
 def generate_impact_report(
-    df_raw: pd.DataFrame,
+    df_before: pd.DataFrame,
     df_clean: pd.DataFrame,
     initial_len: int,
-    output_path: Path
+    output_path: Path,
+    class_names: dict
 ):
     """
     Genera el reporte de impacto antes y después del procesamiento
     (Requisito explícito de la teoría en Clase 10 - Slide 12).
+    df_before debe ser el dataframe previo al filtro de longitud mínima.
     """
     print("\n" + "=" * 65)
     print(">> REPORTE DE IMPACTO: PREPROCESAMIENTO NLP")
@@ -180,18 +200,17 @@ def generate_impact_report(
 
     print(f"\n1. Depuración y Balance de Filas:")
     print(f"  • Registros originales:         {initial_len:,}")
-    print(f"  • Registros tras binarización:  {len(df_raw):,}")
-    print(f"  • Registros finales limpios:    {len(df_clean):,} (Descartes vacíos: {len(df_raw) - len(df_clean):,})")
+    print(f"  • Registros tras filtro de clases: {len(df_before):,}")
+    print(f"  • Registros finales limpios:    {len(df_clean):,} (Descartes por texto vacío/corto: {len(df_before) - len(df_clean):,})")
 
     print(f"\n2. Distribución de clases de sentimiento:")
     dist = df_clean["sentiment"].value_counts().sort_index()
     for s_val, count in dist.items():
-        name = "Positiva (1)" if s_val == 1 else "Negativa (0)"
         pct = (count / len(df_clean)) * 100
-        print(f"  • Clase {name}: {count:6,} ({pct:5.1f}%)")
+        print(f"  • Clase {class_names[s_val]} ({s_val}): {count:6,} ({pct:5.1f}%)")
 
     print(f"\n3. Impacto en Vocabulario y Reducción Léxica:")
-    raw_metrics = calculate_vocabulary_metrics(df_raw["text"])
+    raw_metrics = calculate_vocabulary_metrics(df_before["text"])
     clean_metrics = calculate_vocabulary_metrics(df_clean["cleaned_text"])
 
     print(f"  • Total de tokens (Original):     {raw_metrics['total_tokens']:,}")
@@ -200,12 +219,10 @@ def generate_impact_report(
     print(f"  • Vocabulario único (Procesado):  {clean_metrics['vocabulary_size']:,} (Reducción: {(1 - clean_metrics['vocabulary_size']/raw_metrics['vocabulary_size'])*100:.1f}%)")
     print(f"  • TTR (Type-Token Ratio) Final:   {clean_metrics['ttr']:.4f}")
 
-    print(f"\n4. Top Palabras Más Representativas por Sentimiento:")
-    pos_top = compute_top_words(df_clean[df_clean["sentiment"] == 1]["cleaned_text"], top_k=10)
-    neg_top = compute_top_words(df_clean[df_clean["sentiment"] == 0]["cleaned_text"], top_k=10)
-
-    print("  • Positivas (Top 10):", ", ".join(f"{w} ({c})" for w, c in pos_top))
-    print("  • Negativas (Top 10):", ", ".join(f"{w} ({c})" for w, c in neg_top))
+    print(f"\n4. Top Palabras Más Frecuentes por Clase (Top 10):")
+    for s_val in sorted(class_names):
+        top = compute_top_words(df_clean[df_clean["sentiment"] == s_val]["cleaned_text"], top_k=10)
+        print(f"  • {class_names[s_val]}:", ", ".join(f"{w} ({c})" for w, c in top))
 
     print(f"\n Archivo final guardado exitosamente en: {output_path.resolve()}")
     print("=" * 65 + "\n")
@@ -228,9 +245,10 @@ def parse_arguments():
         help=f"Ruta de destino del CSV procesado (por defecto: {DEFAULT_PROCESSED_PATH})"
     )
     parser.add_argument(
-        "--keep-neutrals",
+        "--binary",
         action="store_true",
-        help="Mantener reseñas neutras (calificación 2). Por defecto se descartan para análisis binario"
+        help="Clasificación binaria: descarta las reseñas neutras (calificación 2). "
+             "Por defecto se usan 3 clases: negativa, neutral y positiva"
     )
     parser.add_argument(
         "--no-lemmatization",
@@ -261,11 +279,15 @@ def main():
     initial_len = len(df)
     print(f"Registros cargados: {initial_len:,}")
 
-    if not args.keep_neutrals:
-        print("Descartando reseñas neutras (label == 2) para clasificación binaria de polaridad...")
+    if args.binary:
+        print("Modo binario: descartando reseñas neutras (label == 2)...")
         df = df[df["label"] != 2].copy()
+        class_names = BINARY_CLASS_NAMES
+    else:
+        print("Modo 3 clases: negativa (0-1 estrellas), neutral (2) y positiva (3-4)...")
+        class_names = THREE_CLASS_NAMES
 
-    df["sentiment"] = df["label"].apply(lambda x: 1 if x >= 3 else 0)
+    df["sentiment"] = df["label"].apply(lambda x: label_to_sentiment(x, args.binary))
 
     apply_lemmatization = not args.no_lemmatization
     lemmatization_str = "Activada (POS Tagging + WordNet)" if apply_lemmatization else "Desactivada"
@@ -275,16 +297,18 @@ def main():
     df["cleaned_text"] = df["text"].progress_apply(
         lambda t: preprocess_text(t, apply_lemmatization=apply_lemmatization)
     )
+    df_before = df[["text", "label", "sentiment"]].copy()
     df = df[df["cleaned_text"].str.split().str.len() >= args.min_tokens].copy()
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(output_path, index=False)
 
     generate_impact_report(
-        df_raw=df[["text", "label", "sentiment"]],
+        df_before=df_before,
         df_clean=df,
         initial_len=initial_len,
-        output_path=output_path
+        output_path=output_path,
+        class_names=class_names
     )
 
 

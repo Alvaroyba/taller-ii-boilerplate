@@ -28,7 +28,7 @@ GLOVE_FILENAME = f"glove.6B.{GLOVE_DIM}d.txt"
 GLOVE_DIRECT_URL = "https://huggingface.co/arjahojnik/LSTM-sentiment-model/resolve/af8ba3a2939dd573a5d9384efecbe7f04137860b/glove.6B.100d.txt"
 GLOVE_ZIP_URL = "https://nlp.stanford.edu/data/glove.6B.zip"
 
-HF_MODEL_NAME = "distilbert-base-uncased-finetuned-sst-2-english"
+HF_MODEL_NAME = "cardiffnlp/twitter-roberta-base-sentiment-latest"
 HF_MAX_LENGTH = 512
 
 SPARSE_VECTORIZERS = {
@@ -55,10 +55,14 @@ def load_and_validate_dataset(csv_path: Path, sample_size: int | None = None) ->
 
     if sample_size and sample_size < len(df):
         print(f"Modo muestra acotada activo: usando {sample_size:,} reseñas aleatorias balanceadas.")
-        n_half = sample_size // 2
-        pos_df = df[df["sentiment"] == 1].sample(n=n_half, random_state=RANDOM_STATE)
-        neg_df = df[df["sentiment"] == 0].sample(n=n_half, random_state=RANDOM_STATE)
-        df = pd.concat([pos_df, neg_df]).sample(frac=1.0, random_state=RANDOM_STATE).reset_index(drop=True)
+        n_classes = df["sentiment"].nunique()
+        n_per_class = sample_size // n_classes
+        df = (
+            df.groupby("sentiment", group_keys=False)
+            .sample(n=n_per_class, random_state=RANDOM_STATE)
+            .sample(frac=1.0, random_state=RANDOM_STATE)
+            .reset_index(drop=True)
+        )
 
     print(f"Dataset listo: {len(df):,} reseñas.")
     return df
@@ -288,12 +292,12 @@ def analyze_huggingface_tokenizer(train_texts: list[str]) -> dict:
     print(f"  Reseñas que exceden {HF_MAX_LENGTH} tokens: {truncated_pct:.2f}%")
 
     return {
-        "representation": "hf_pipeline (DistilBERT SST-2)",
+        "representation": f"hf_pipeline ({HF_MODEL_NAME.split('/')[-1]})",
         "vocabulary_size": tokenizer.vocab_size,
         "dimensions": 768,
         "train_shape": f"({len(train_texts):,}, {HF_MAX_LENGTH})",
         "test_shape": "-",
-        "notes": f"WordPiece subwords; media={lengths_arr.mean():.1f} tokens, truncadas(>{HF_MAX_LENGTH})={truncated_pct:.2f}%"
+        "notes": f"Subpalabras (BPE); media={lengths_arr.mean():.1f} tokens, truncadas(>{HF_MAX_LENGTH})={truncated_pct:.2f}%"
     }
 
 
@@ -334,7 +338,7 @@ def write_vectorization_report(
         "1. **Partición sin fuga de información:** Todos los vectorizadores se ajustaron (`fit`) exclusivamente con el conjunto de Train.",
         "2. **Eficiencia en memoria:** Las matrices BoW y TF-IDF se almacenaron en formato disperso comprimido `.npz` (`scipy.sparse`), reduciendo el uso de disco de varios gigabytes a apenas megabytes.",
         "3. **Léxico y Embeddings:** GloVe 100d ofrece cobertura semántica global previa al entrenamiento, mientras que BoW y TF-IDF capturan términos específicos del dominio del corpus con un umbral `min_df=5`.",
-        "4. **Pipeline Hugging Face:** El tokenizador WordPiece maneja palabras fuera de vocabulario dividiendo en subpalabras y define una longitud máxima de 512 tokens para la etapa de inferencia con modelos basados en Transformers.",
+        "4. **Pipeline Hugging Face:** El tokenizador de subpalabras maneja palabras fuera de vocabulario dividiéndolas en fragmentos conocidos y define una longitud máxima de 512 tokens para la etapa de inferencia con modelos basados en Transformers.",
         ""
     ])
 
@@ -398,13 +402,11 @@ def main():
     split_path = Path(DEFAULT_SPLIT_PATH)
     external_dir = Path(DEFAULT_EXTERNAL_DIR)
 
-    # 1. Cargar y particionar dataset
     df = load_and_validate_dataset(csv_path, sample_size=args.sample)
     train_df, test_df = split_dataset(df, split_path, vectorized_dir)
 
     rows = []
 
-    # 2. Representaciones dispersas: BoW, TF-IDF unigrama, TF-IDF bigrama
     for name in ["bow", "tfidf_unigram", "tfidf_bigram"]:
         res = vectorize_sparse_representation(
             name=name,
@@ -415,7 +417,6 @@ def main():
         )
         rows.append(res)
 
-    # 3. Representación con Embeddings GloVe (100d)
     if not args.skip_glove:
         glove_res = vectorize_glove_representation(
             train_texts=train_df["cleaned_text"].tolist(),
@@ -425,12 +426,10 @@ def main():
         )
         rows.append(glove_res)
 
-    # 4. Pipeline de Hugging Face (análisis de tokenizador y vocabulario)
     if not args.skip_hf:
         hf_res = analyze_huggingface_tokenizer(train_df["text"].tolist())
         rows.append(hf_res)
 
-    # 5. Generar reporte comparativo
     write_vectorization_report(
         rows=rows,
         n_train=len(train_df),
