@@ -25,16 +25,18 @@ taller-ii-boilerplate/
 │   ├── raw/                 # Dataset crudo descargado de la API (ignorado en Git)
 │   ├── processed/           # Dataset limpio preprocesado para modelado (ignorado en Git)
 │   ├── vectorized/          # Matrices dispersas .npz y vectores .npy (ignorado en Git)
-│   └── external/            # Vectores pre-entrenados GloVe (ignorado en Git)
-├── models/                  # Vectorizadores entrenados .joblib (ignorado en Git)
-├── notebooks/               # Análisis exploratorio (EDA) y experimentación
-├── reports/                 # Tablas comparativas y reportes de entrega (Markdown)
+│   └── external/            # Vectores pre-entrenados GloVe y banco adversarial CSV
+├── models/                  # Vectorizadores y modelos entrenados .joblib (ignorado en Git)
+├── notebooks/
+│   ├── 01_eda.ipynb         # Análisis exploratorio (EDA), métricas léxicas y visualizaciones
+│   └── embeddings_clase.ipynb # Práctica de embeddings estáticos y contextuales (cátedra)
+├── reports/                 # Tablas comparativas, métricas JSON y figuras PNG
 ├── src/
 │   ├── __init__.py
 │   ├── extract_reviews.py   # Script de ingesta masiva con control de reintentos y paginación
 │   ├── preprocess.py        # Pipeline de limpieza NLP, lematización POS y etiquetado en 3 clases
 │   ├── vectorize.py         # Pipeline de vectorización (BoW, TF-IDF, GloVe, Hugging Face)
-│   └── train.py             # Entrenamiento y evaluación de modelos (3 clases)
+│   └── train.py             # Entrenamiento, GridSearchCV 5-fold y evaluación en Test y Adversarial
 ├── .gitignore               # Reglas de exclusión para datasets grandes, .venv y cachés
 ├── pyproject.toml           # Configuración del proyecto y dependencias de Poetry
 ├── poetry.lock              # Lockfile determinista de Poetry
@@ -97,14 +99,14 @@ El preprocesamiento implementa rigurosamente los principios teóricos vistos en 
 
 ### Decisiones de diseño y justificación teórica:
 1. **Normalización (Lowercasing):** Unificación a minúsculas para reducir la dispersión léxica.
-2. **Expansión de contracciones:** Conversión de contracciones en inglés (`can't` $\rightarrow$ `can not`, `didn't` $\rightarrow$ `did not`, `won't` $\rightarrow$ `will not`) para evitar que la negación se pierda al eliminar puntuación.
+2. **Expansión de contracciones (con y sin apóstrofe):** Conversión de contracciones en inglés (`can't` / `cant` $\rightarrow$ `can not`, `didn't` / `didnt` $\rightarrow$ `did not`, `won't` / `wont` $\rightarrow$ `will not`, `don't` / `dont` $\rightarrow$ `do not`, etc.) para evitar que la negación se pierda al eliminar puntuación o por errores de tipeo informal.
 3. **Limpieza secuencial con Regex:**
    - Remoción de etiquetas HTML (`<.*?>`).
    - Remoción de URLs y menciones (`@user`).
    - Normalización de caracteres repetidos (`looooove` $\rightarrow$ `love`).
-   - Eliminación de dígitos y caracteres especiales de puntuación.
-4. **Tratamiento crítico de Stopwords:**
-   - Como se enfatiza en la teoría: **las negaciones (`not`, `no`, `never`, `nor`) alteran completamente la polaridad del texto**, por lo que **se excluyen explícitamente de la lista de stopwords a descartar**.
+   - Eliminación de dígitos y caracteres especiales de puntuación extendida.
+4. **Tratamiento enriquecido de Stopwords y Negaciones:**
+   - Como se enfatiza en la teoría: **las negaciones e inversores semánticos alteran completamente la polaridad del texto**, por lo que se excluye de las stopwords un conjunto exhaustivo de negaciones cardinales (`not`, `no`, `never`, `nor`, `neither`, `cannot`, `nothing`, `none`, `nobody`, `nowhere`), adverbios restrictivos (`without`, `hardly`, `barely`, `scarcely`, `seldom`, `rarely`, `lack`, `lacking`) y variantes contraídas.
 5. **Lematización morfológica con POS Tags:**
    - Se utiliza `WordNetLemmatizer` junto con `nltk.pos_tag` mapeando categorías gramaticales (verbos, sustantivos, adjetivos y adverbios). Esto permite transformar verbos en infinitivo (ej: `went` $\rightarrow$ `go`, `running` $\rightarrow$ `run`) y adjetivos a su forma base (ej: `better` $\rightarrow$ `good`).
 6. **Etiquetado en 3 clases (Clase 7: positiva / negativa / neutral):**
@@ -112,7 +114,7 @@ El preprocesamiento implementa rigurosamente los principios teóricos vistos en 
    - Calificación 2 $\rightarrow$ Sentimiento Neutral (`1`).
    - Calificaciones 3 y 4 $\rightarrow$ Sentimiento Positivo (`2`).
    - Distribución resultante: ~40% negativa, ~20% neutral, ~40% positiva (la neutral tiene la mitad de ejemplos, por eso se usa `class_weight="balanced"` y macro-F1 al entrenar).
-7. **Reporte de Impacto:** Cálculo de métricas antes y después (reducción del vocabulario, Type-Token Ratio TTR, balance de clases y palabras más frecuentes por polaridad).
+7. **Reporte de Impacto y Notebook de EDA ([`notebooks/01_eda.ipynb`](notebooks/01_eda.ipynb)):** Cálculo y visualización de métricas antes y después (reducción del vocabulario del **73.7%**, de 132.227 a 34.838 términos únicos; Type-Token Ratio TTR; distribución de longitud de reseñas y Top 15 palabras por polaridad).
 
 ### Comandos de ejecución:
 
@@ -168,20 +170,25 @@ poetry run python src/vectorize.py --sample 5000
 
 ---
 
-## 🤖 Paso 4: Entrenamiento y Evaluación (`src/train.py`)
+## 🤖 Paso 4: Entrenamiento, Optimización y Comparación (`src/train.py`)
 
-Entrena Regresión Logística, SVM Lineal y Naive Bayes (este último solo sobre BoW/TF-IDF, porque GloVe tiene valores negativos) sobre cada representación, y evalúa además el pipeline pre-entrenado de Hugging Face sin reentrenarlo. Compara contra un baseline de clase mayoritaria.
+Entrena y optimiza **Regresión Logística**, **SVM Lineal** y **Naive Bayes** sobre cada representación (`bow`, `tfidf_unigram`, `tfidf_bigram`, `glove`), y evalúa además el pipeline pre-entrenado de Hugging Face (`cardiffnlp/twitter-roberta-base-sentiment-latest`). Compara todos los enfoques contra un baseline de clase mayoritaria.
 
-- Métricas (Clase 7): accuracy, precision / recall / F1 por clase, macro-F1, weighted-F1, support y matriz de confusión.
-- Resultados: [`reports/model_comparison.md`](reports/model_comparison.md) y matrices en `reports/figures/`.
+- **Validación Cruzada y Optimización (Clase 8):**
+  - Mismos **5 folds estratificados** (`StratifiedKFold(n_splits=5, shuffle=True, random_state=42)`) para todos los modelos.
+  - Búsqueda de hiperparámetros con `GridSearchCV` maximizando **`f1_macro`** sobre Train (`C` en Regresión Logística y SVM Lineal; `alpha` en Naive Bayes) y `StandardScaler` encapsulado en `Pipeline` para embeddings densos sin *data leakage*.
+  - Reporte de **`CV F1 Macro (media ± std)`**, `Train F1` (diagnóstico de subajuste/sobreajuste) y evaluación final única sobre Test.
+- **Evaluación sobre Banco de Oraciones Adversariales (`data/external/adversarial_test_set.csv`):**
+  - Evalúa los 5 enfoques (`bow`, `tfidf_unigram`, `tfidf_bigram`, `glove`, `hf_pipeline`) sobre oraciones diseñadas con **negación**, **inversión sintáctica** (`but`, `however`, `yet`) y **afijos negativos/léxico complejo** (`unusable`, `flawless`, `underwhelming`).
+- **Métricas (Clases 7 y 8):** accuracy, precision / recall / F1 por clase, macro-F1, weighted-F1, support, matriz de confusión e interpretabilidad de términos/bigramas más relevantes por clase.
+- **Resultados completos:** [`reports/model_comparison.md`](reports/model_comparison.md), [`reports/adversarial_metrics.json`](reports/adversarial_metrics.json) y matrices en `reports/figures/`.
 
 ```bash
-poetry run python src/train.py                   # todo (HF tarda ~3 min en Apple Silicon)
-poetry run python src/train.py --skip-hf         # solo modelos clásicos (segundos)
-poetry run python src/train.py --hf-sample 2000  # HF sobre una muestra
+poetry run python src/train.py                      # GridSearchCV 5-fold + Test + Banco Adversarial + HF
+poetry run python src/train.py --skip-hf            # GridSearchCV 5-fold (reutiliza HF cacheado en Test)
+poetry run python src/train.py --only-adversarial   # Re-evalúa en segundos solo el banco adversarial
+poetry run python src/train.py --no-tune            # Entrenamiento rápido sin GridSearchCV
 ```
-
-> **Alcance de los resultados:** las métricas son *in-distribution* (test split del dataset de Amazon). La elección final del modelo debe validarse con el banco adversarial del curso.
 
 ---
 
@@ -190,5 +197,5 @@ poetry run python src/train.py --hf-sample 2000  # HF sobre una muestra
 - [x] **28/09/2026 - Hito 1:** Extracción y preprocesamiento de reseñas para análisis de sentimiento.
 - [x] **05/10/2026 - Hito 2:** Word Embeddings y conceptos de analogías semánticas.
 - [x] **19/10/2026 - Hito 3:** Vectorización del dataset (BoW, TF-IDF unigrama/bigrama, embeddings, pipeline Hugging Face).
-- [ ] **16/11/2026 - Hito 4:** Comparativa y evaluación de modelos sobre el test set adversarial. *(Evaluación in-distribution lista; falta el banco adversarial del curso.)*
-- [ ] **Entrega Final:** Informe integrador y defensa técnica con cliente (Strata).
+- [x] **16/11/2026 - Hito 4:** Comparativa, optimización (`GridSearchCV` + `StratifiedKFold`) y evaluación de modelos sobre el conjunto de Test y el banco de oraciones adversariales.
+- [ ] **Entrega Final:** Informe integrador, aplicación web de inferencia y defensa técnica con cliente (Strata).

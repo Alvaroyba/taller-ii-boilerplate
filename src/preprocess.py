@@ -26,32 +26,47 @@ DEFAULT_RAW_PATH = Path("data/raw/amazon_reviews_raw.csv")
 DEFAULT_PROCESSED_PATH = Path("data/processed/amazon_reviews_clean.csv")
 
 CONTRACTIONS = {
-    r"\bcan'?t\b": "can not",
-    r"\bwon'?t\b": "will not",
-    r"\bdon'?t\b": "do not",
-    r"\bdidn'?t\b": "did not",
-    r"\bdoesn'?t\b": "does not",
-    r"\bisn'?t\b": "is not",
-    r"\baren'?t\b": "are not",
-    r"\bwasn'?t\b": "was not",
-    r"\bweren'?t\b": "were not",
-    r"\bhasn'?t\b": "has not",
-    r"\bhaven'?t\b": "have not",
-    r"\bhadn'?t\b": "had not",
-    r"\bwouldn'?t\b": "would not",
-    r"\bshouldn'?t\b": "should not",
-    r"\bcouldn'?t\b": "could not",
-    r"\bain'?t\b": "is not",
-    r"\bit'?s\b": "it is",
-    r"\bi'?m\b": "i am",
-    r"\bthey'?re\b": "they are",
-    r"\byou'?re\b": "you are"
+    r"\bcan['’]?t\b": "can not",
+    r"\bwon['’]?t\b": "will not",
+    r"\bdon['’]?t\b": "do not",
+    r"\bdidn['’]?t\b": "did not",
+    r"\bdoesn['’]?t\b": "does not",
+    r"\bisn['’]?t\b": "is not",
+    r"\baren['’]?t\b": "are not",
+    r"\bwasn['’]?t\b": "was not",
+    r"\bweren['’]?t\b": "were not",
+    r"\bhasn['’]?t\b": "has not",
+    r"\bhaven['’]?t\b": "have not",
+    r"\bhadn['’]?t\b": "had not",
+    r"\bwouldn['’]?t\b": "would not",
+    r"\bshouldn['’]?t\b": "should not",
+    r"\bcouldn['’]?t\b": "could not",
+    r"\bmustn['’]?t\b": "must not",
+    r"\bneedn['’]?t\b": "need not",
+    r"\bmightn['’]?t\b": "might not",
+    r"\bshan['’]?t\b": "shall not",
+    r"\bain['’]?t\b": "is not",
+    r"\bcannot\b": "can not",
+    r"\bit['’]?s\b": "it is",
+    r"\bi['’]?m\b": "i am",
+    r"\bthey['’]?re\b": "they are",
+    r"\byou['’]?re\b": "you are",
 }
 
 EXTENDED_PUNCTUATION = string.punctuation + "“”‘’«»—–…¿¡！？：，（）"
 PUNCT_TABLE = str.maketrans(EXTENDED_PUNCTUATION, " " * len(EXTENDED_PUNCTUATION))
 
-NEGATION_WORDS = {"not", "no", "never", "nor", "neither", "hardly", "barely"}
+NEGATION_WORDS = {
+    # Negaciones cardinales
+    "not", "no", "never", "nor", "neither", "cannot", "nothing", "none", "nobody", "nowhere", "noone",
+    # Negaciones implícitas restrictivas y adverbios de escasez
+    "without", "hardly", "barely", "scarcely", "seldom", "rarely", "lack", "lacking",
+    # Contracciones con y sin apóstrofe (resguardo adicional ante variantes no expandidas)
+    "don't", "ain't", "aren't", "couldn't", "didn't", "doesn't", "hadn't", "hasn't", "haven't",
+    "isn't", "mightn't", "mustn't", "needn't", "shan't", "shouldn't", "wasn't", "weren't", "won't", "wouldn't", "can't",
+    "dont", "aint", "arent", "couldnt", "didnt", "doesnt", "hadnt", "hasnt", "havent",
+    "isnt", "mightnt", "mustnt", "neednt", "shant", "shouldnt", "wasnt", "werent", "wont", "wouldnt", "cant",
+}
 
 BASE_STOPWORDS = set(stopwords.words("english")) - NEGATION_WORDS
 

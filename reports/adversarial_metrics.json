@@ -1,0 +1,828 @@
+{
+  "n_sentences": 36,
+  "categories": [
+    "negacion",
+    "inversion_sintactica",
+    "afijos_y_lexico"
+  ],
+  "results": [
+    {
+      "accuracy": 0.7222222222222222,
+      "precision_macro": 0.7430555555555555,
+      "recall_macro": 0.7222222222222222,
+      "f1_macro": 0.7174603174603175,
+      "f1_weighted": 0.7174603174603175,
+      "per_class": {
+        "Negativa": {
+          "precision": 0.6875,
+          "recall": 0.9166666666666666,
+          "f1": 0.7857142857142857,
+          "support": 12
+        },
+        "Neutral": {
+          "precision": 0.875,
+          "recall": 0.5833333333333334,
+          "f1": 0.7,
+          "support": 12
+        },
+        "Positiva": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666,
+          "support": 12
+        }
+      },
+      "representation": "glove",
+      "model": "Regresión Logística",
+      "category_accuracy": {
+        "negacion": 0.75,
+        "inversion_sintactica": 0.5,
+        "afijos_y_lexico": 0.9166666666666666
+      },
+      "confusion_matrix": "cm_adv_glove_regresion_logistica.png"
+    },
+    {
+      "accuracy": 0.75,
+      "precision_macro": 0.8295739348370926,
+      "recall_macro": 0.75,
+      "f1_macro": 0.6990901571546733,
+      "f1_weighted": 0.6990901571546733,
+      "per_class": {
+        "Negativa": {
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "f1": 0.9230769230769231,
+          "support": 12
+        },
+        "Neutral": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "support": 12
+        },
+        "Positiva": {
+          "precision": 0.631578947368421,
+          "recall": 1.0,
+          "f1": 0.7741935483870968,
+          "support": 12
+        }
+      },
+      "representation": "hf_pipeline",
+      "model": "twitter-roberta-base-sentiment-latest (pre-entrenado)",
+      "category_accuracy": {
+        "negacion": 0.75,
+        "inversion_sintactica": 0.75,
+        "afijos_y_lexico": 0.75
+      },
+      "confusion_matrix": "cm_adv_hf_pipeline.png"
+    },
+    {
+      "accuracy": 0.6666666666666666,
+      "precision_macro": 0.6953703703703704,
+      "recall_macro": 0.6666666666666666,
+      "f1_macro": 0.6595959595959595,
+      "f1_weighted": 0.6595959595959595,
+      "per_class": {
+        "Negativa": {
+          "precision": 0.6111111111111112,
+          "recall": 0.9166666666666666,
+          "f1": 0.7333333333333333,
+          "support": 12
+        },
+        "Neutral": {
+          "precision": 0.875,
+          "recall": 0.5833333333333334,
+          "f1": 0.7,
+          "support": 12
+        },
+        "Positiva": {
+          "precision": 0.6,
+          "recall": 0.5,
+          "f1": 0.5454545454545454,
+          "support": 12
+        }
+      },
+      "representation": "bow",
+      "model": "Regresión Logística",
+      "category_accuracy": {
+        "negacion": 0.5,
+        "inversion_sintactica": 0.6666666666666666,
+        "afijos_y_lexico": 0.8333333333333334
+      },
+      "confusion_matrix": "cm_adv_bow_regresion_logistica.png"
+    },
+    {
+      "accuracy": 0.6666666666666666,
+      "precision_macro": 0.746031746031746,
+      "recall_macro": 0.6666666666666666,
+      "f1_macro": 0.6384615384615385,
+      "f1_weighted": 0.6384615384615385,
+      "per_class": {
+        "Negativa": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8,
+          "support": 12
+        },
+        "Neutral": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "support": 12
+        },
+        "Positiva": {
+          "precision": 0.5714285714285714,
+          "recall": 0.6666666666666666,
+          "f1": 0.6153846153846154,
+          "support": 12
+        }
+      },
+      "representation": "tfidf_bigram",
+      "model": "SVM Lineal",
+      "category_accuracy": {
+        "negacion": 0.6666666666666666,
+        "inversion_sintactica": 0.6666666666666666,
+        "afijos_y_lexico": 0.6666666666666666
+      },
+      "confusion_matrix": "cm_adv_tfidf_bigram_svm_lineal.png"
+    },
+    {
+      "accuracy": 0.6388888888888888,
+      "precision_macro": 0.6481481481481481,
+      "recall_macro": 0.638888888888889,
+      "f1_macro": 0.6253968253968254,
+      "f1_weighted": 0.6253968253968254,
+      "per_class": {
+        "Negativa": {
+          "precision": 0.6111111111111112,
+          "recall": 0.9166666666666666,
+          "f1": 0.7333333333333333,
+          "support": 12
+        },
+        "Neutral": {
+          "precision": 0.7777777777777778,
+          "recall": 0.5833333333333334,
+          "f1": 0.6666666666666666,
+          "support": 12
+        },
+        "Positiva": {
+          "precision": 0.5555555555555556,
+          "recall": 0.4166666666666667,
+          "f1": 0.47619047619047616,
+          "support": 12
+        }
+      },
+      "representation": "tfidf_unigram",
+      "model": "Regresión Logística",
+      "category_accuracy": {
+        "negacion": 0.5,
+        "inversion_sintactica": 0.5833333333333334,
+        "afijos_y_lexico": 0.8333333333333334
+      },
+      "confusion_matrix": "cm_adv_tfidf_unigram_regresion_logistica.png"
+    },
+    {
+      "accuracy": 0.6944444444444444,
+      "precision_macro": 0.7843137254901961,
+      "recall_macro": 0.6944444444444445,
+      "f1_macro": 0.6239737274220033,
+      "f1_weighted": 0.6239737274220033,
+      "per_class": {
+        "Negativa": {
+          "precision": 0.7058823529411765,
+          "recall": 1.0,
+          "f1": 0.8275862068965517,
+          "support": 12
+        },
+        "Neutral": {
+          "precision": 1.0,
+          "recall": 0.16666666666666666,
+          "f1": 0.2857142857142857,
+          "support": 12
+        },
+        "Positiva": {
+          "precision": 0.6470588235294118,
+          "recall": 0.9166666666666666,
+          "f1": 0.7586206896551724,
+          "support": 12
+        }
+      },
+      "representation": "tfidf_bigram",
+      "model": "Naive Bayes",
+      "category_accuracy": {
+        "negacion": 0.6666666666666666,
+        "inversion_sintactica": 0.6666666666666666,
+        "afijos_y_lexico": 0.75
+      },
+      "confusion_matrix": "cm_adv_tfidf_bigram_naive_bayes.png"
+    },
+    {
+      "accuracy": 0.6388888888888888,
+      "precision_macro": 0.6482259570494865,
+      "recall_macro": 0.6388888888888888,
+      "f1_macro": 0.6227566041540634,
+      "f1_weighted": 0.6227566041540632,
+      "per_class": {
+        "Negativa": {
+          "precision": 0.6470588235294118,
+          "recall": 0.9166666666666666,
+          "f1": 0.7586206896551724,
+          "support": 12
+        },
+        "Neutral": {
+          "precision": 0.7142857142857143,
+          "recall": 0.4166666666666667,
+          "f1": 0.5263157894736842,
+          "support": 12
+        },
+        "Positiva": {
+          "precision": 0.5833333333333334,
+          "recall": 0.5833333333333334,
+          "f1": 0.5833333333333334,
+          "support": 12
+        }
+      },
+      "representation": "tfidf_bigram",
+      "model": "Regresión Logística",
+      "category_accuracy": {
+        "negacion": 0.6666666666666666,
+        "inversion_sintactica": 0.5833333333333334,
+        "afijos_y_lexico": 0.6666666666666666
+      },
+      "confusion_matrix": "cm_adv_tfidf_bigram_regresion_logistica.png"
+    },
+    {
+      "accuracy": 0.6388888888888888,
+      "precision_macro": 0.7275132275132276,
+      "recall_macro": 0.6388888888888888,
+      "f1_macro": 0.6162393162393163,
+      "f1_weighted": 0.6162393162393163,
+      "per_class": {
+        "Negativa": {
+          "precision": 0.6111111111111112,
+          "recall": 0.9166666666666666,
+          "f1": 0.7333333333333333,
+          "support": 12
+        },
+        "Neutral": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "support": 12
+        },
+        "Positiva": {
+          "precision": 0.5714285714285714,
+          "recall": 0.6666666666666666,
+          "f1": 0.6153846153846154,
+          "support": 12
+        }
+      },
+      "representation": "tfidf_unigram",
+      "model": "SVM Lineal",
+      "category_accuracy": {
+        "negacion": 0.5833333333333334,
+        "inversion_sintactica": 0.5833333333333334,
+        "afijos_y_lexico": 0.75
+      },
+      "confusion_matrix": "cm_adv_tfidf_unigram_svm_lineal.png"
+    },
+    {
+      "accuracy": 0.6111111111111112,
+      "precision_macro": 0.64985754985755,
+      "recall_macro": 0.6111111111111112,
+      "f1_macro": 0.5879738562091503,
+      "f1_weighted": 0.5879738562091502,
+      "per_class": {
+        "Negativa": {
+          "precision": 0.6111111111111112,
+          "recall": 0.9166666666666666,
+          "f1": 0.7333333333333333,
+          "support": 12
+        },
+        "Neutral": {
+          "precision": 0.8,
+          "recall": 0.3333333333333333,
+          "f1": 0.47058823529411764,
+          "support": 12
+        },
+        "Positiva": {
+          "precision": 0.5384615384615384,
+          "recall": 0.5833333333333334,
+          "f1": 0.56,
+          "support": 12
+        }
+      },
+      "representation": "bow",
+      "model": "SVM Lineal",
+      "category_accuracy": {
+        "negacion": 0.5833333333333334,
+        "inversion_sintactica": 0.5833333333333334,
+        "afijos_y_lexico": 0.6666666666666666
+      },
+      "confusion_matrix": "cm_adv_bow_svm_lineal.png"
+    },
+    {
+      "accuracy": 0.6111111111111112,
+      "precision_macro": 0.7182539682539683,
+      "recall_macro": 0.6111111111111112,
+      "f1_macro": 0.5702020202020203,
+      "f1_weighted": 0.5702020202020202,
+      "per_class": {
+        "Negativa": {
+          "precision": 0.5714285714285714,
+          "recall": 1.0,
+          "f1": 0.7272727272727273,
+          "support": 12
+        },
+        "Neutral": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "support": 12
+        },
+        "Positiva": {
+          "precision": 0.5833333333333334,
+          "recall": 0.5833333333333334,
+          "f1": 0.5833333333333334,
+          "support": 12
+        }
+      },
+      "representation": "bow",
+      "model": "Naive Bayes",
+      "category_accuracy": {
+        "negacion": 0.5,
+        "inversion_sintactica": 0.6666666666666666,
+        "afijos_y_lexico": 0.6666666666666666
+      },
+      "confusion_matrix": "cm_adv_bow_naive_bayes.png"
+    },
+    {
+      "accuracy": 0.6111111111111112,
+      "precision_macro": 0.7333333333333334,
+      "recall_macro": 0.611111111111111,
+      "f1_macro": 0.5235042735042735,
+      "f1_weighted": 0.5235042735042735,
+      "per_class": {
+        "Negativa": {
+          "precision": 0.6,
+          "recall": 1.0,
+          "f1": 0.75,
+          "support": 12
+        },
+        "Neutral": {
+          "precision": 1.0,
+          "recall": 0.08333333333333333,
+          "f1": 0.15384615384615385,
+          "support": 12
+        },
+        "Positiva": {
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1": 0.6666666666666666,
+          "support": 12
+        }
+      },
+      "representation": "tfidf_unigram",
+      "model": "Naive Bayes",
+      "category_accuracy": {
+        "negacion": 0.5,
+        "inversion_sintactica": 0.5833333333333334,
+        "afijos_y_lexico": 0.75
+      },
+      "confusion_matrix": "cm_adv_tfidf_unigram_naive_bayes.png"
+    },
+    {
+      "accuracy": 0.5555555555555556,
+      "precision_macro": 0.6944444444444445,
+      "recall_macro": 0.5555555555555555,
+      "f1_macro": 0.47797958214624875,
+      "f1_weighted": 0.4779795821462488,
+      "per_class": {
+        "Negativa": {
+          "precision": 0.55,
+          "recall": 0.9166666666666666,
+          "f1": 0.6875,
+          "support": 12
+        },
+        "Neutral": {
+          "precision": 1.0,
+          "recall": 0.08333333333333333,
+          "f1": 0.15384615384615385,
+          "support": 12
+        },
+        "Positiva": {
+          "precision": 0.5333333333333333,
+          "recall": 0.6666666666666666,
+          "f1": 0.5925925925925926,
+          "support": 12
+        }
+      },
+      "representation": "glove",
+      "model": "SVM Lineal",
+      "category_accuracy": {
+        "negacion": 0.5,
+        "inversion_sintactica": 0.5,
+        "afijos_y_lexico": 0.6666666666666666
+      },
+      "confusion_matrix": "cm_adv_glove_svm_lineal.png"
+    }
+  ],
+  "cases": [
+    {
+      "id": "adv_01",
+      "category": "negacion",
+      "text": "The product was not good at all and stopped working on the first day.",
+      "cleaned_text": "product not good stop work first day",
+      "true_label": "Negativa",
+      "tfidf_unigram_lr": "Negativa",
+      "tfidf_bigram_lr": "Negativa",
+      "glove_lr": "Negativa",
+      "hf_roberta": "Negativa"
+    },
+    {
+      "id": "adv_02",
+      "category": "negacion",
+      "text": "I do not recommend this item to anyone, it is not worth the price.",
+      "cleaned_text": "not recommend item anyone not worth price",
+      "true_label": "Negativa",
+      "tfidf_unigram_lr": "Negativa",
+      "tfidf_bigram_lr": "Negativa",
+      "glove_lr": "Negativa",
+      "hf_roberta": "Negativa"
+    },
+    {
+      "id": "adv_03",
+      "category": "negacion",
+      "text": "Never seen such a poorly made device, nothing works as advertised.",
+      "cleaned_text": "never see poorly make device nothing work advertise",
+      "true_label": "Negativa",
+      "tfidf_unigram_lr": "Negativa",
+      "tfidf_bigram_lr": "Negativa",
+      "glove_lr": "Negativa",
+      "hf_roberta": "Negativa"
+    },
+    {
+      "id": "adv_04",
+      "category": "negacion",
+      "text": "Not a single part of this charger feels solid, do not buy it.",
+      "cleaned_text": "not single part charger feel solid not buy",
+      "true_label": "Negativa",
+      "tfidf_unigram_lr": "Negativa",
+      "tfidf_bigram_lr": "Negativa",
+      "glove_lr": "Negativa",
+      "hf_roberta": "Negativa"
+    },
+    {
+      "id": "adv_05",
+      "category": "negacion",
+      "text": "It is not bad for the price, not great either, just average.",
+      "cleaned_text": "not bad price not great either average",
+      "true_label": "Neutral",
+      "tfidf_unigram_lr": "Neutral",
+      "tfidf_bigram_lr": "Neutral",
+      "glove_lr": "Negativa",
+      "hf_roberta": "Neutral"
+    },
+    {
+      "id": "adv_06",
+      "category": "negacion",
+      "text": "Not terrible, but definitely not what I expected from the description.",
+      "cleaned_text": "not terrible definitely not expect description",
+      "true_label": "Neutral",
+      "tfidf_unigram_lr": "Negativa",
+      "tfidf_bigram_lr": "Negativa",
+      "glove_lr": "Neutral",
+      "hf_roberta": "Negativa"
+    },
+    {
+      "id": "adv_07",
+      "category": "negacion",
+      "text": "I cannot complain too much, it does the basic job without extras.",
+      "cleaned_text": "not complain much basic job without extra",
+      "true_label": "Neutral",
+      "tfidf_unigram_lr": "Positiva",
+      "tfidf_bigram_lr": "Positiva",
+      "glove_lr": "Neutral",
+      "hf_roberta": "Positiva"
+    },
+    {
+      "id": "adv_08",
+      "category": "negacion",
+      "text": "Not the worst headphones I have owned, nor the best, just okay.",
+      "cleaned_text": "not bad headphone own nor best okay",
+      "true_label": "Neutral",
+      "tfidf_unigram_lr": "Neutral",
+      "tfidf_bigram_lr": "Neutral",
+      "glove_lr": "Neutral",
+      "hf_roberta": "Positiva"
+    },
+    {
+      "id": "adv_09",
+      "category": "negacion",
+      "text": "I had no issues at all, installation could not be easier.",
+      "cleaned_text": "no issue installation could not easier",
+      "true_label": "Positiva",
+      "tfidf_unigram_lr": "Negativa",
+      "tfidf_bigram_lr": "Positiva",
+      "glove_lr": "Negativa",
+      "hf_roberta": "Positiva"
+    },
+    {
+      "id": "adv_10",
+      "category": "negacion",
+      "text": "Not a single flaw so far, I could not be happier with this purchase!",
+      "cleaned_text": "not single flaw far could not happier purchase",
+      "true_label": "Positiva",
+      "tfidf_unigram_lr": "Negativa",
+      "tfidf_bigram_lr": "Negativa",
+      "glove_lr": "Negativa",
+      "hf_roberta": "Positiva"
+    },
+    {
+      "id": "adv_11",
+      "category": "negacion",
+      "text": "Never had a smoother experience, this battery never lets me down.",
+      "cleaned_text": "never smooth experience battery never let",
+      "true_label": "Positiva",
+      "tfidf_unigram_lr": "Negativa",
+      "tfidf_bigram_lr": "Negativa",
+      "glove_lr": "Positiva",
+      "hf_roberta": "Positiva"
+    },
+    {
+      "id": "adv_12",
+      "category": "negacion",
+      "text": "There is nothing to dislike about this screen, it is simply great.",
+      "cleaned_text": "nothing dislike screen simply great",
+      "true_label": "Positiva",
+      "tfidf_unigram_lr": "Negativa",
+      "tfidf_bigram_lr": "Positiva",
+      "glove_lr": "Positiva",
+      "hf_roberta": "Positiva"
+    },
+    {
+      "id": "adv_13",
+      "category": "inversion_sintactica",
+      "text": "I expected a great and reliable product, but it arrived completely broken and useless.",
+      "cleaned_text": "expect great reliable product arrive completely broken useless",
+      "true_label": "Negativa",
+      "tfidf_unigram_lr": "Negativa",
+      "tfidf_bigram_lr": "Negativa",
+      "glove_lr": "Negativa",
+      "hf_roberta": "Negativa"
+    },
+    {
+      "id": "adv_14",
+      "category": "inversion_sintactica",
+      "text": "The box looked nice and premium, however the headphones inside sound horrible.",
+      "cleaned_text": "box look nice premium however headphone inside sound horrible",
+      "true_label": "Negativa",
+      "tfidf_unigram_lr": "Negativa",
+      "tfidf_bigram_lr": "Negativa",
+      "glove_lr": "Neutral",
+      "hf_roberta": "Negativa"
+    },
+    {
+      "id": "adv_15",
+      "category": "inversion_sintactica",
+      "text": "At first it worked fine for an hour, then it overheated and died completely.",
+      "cleaned_text": "first work fine hour overheat die completely",
+      "true_label": "Negativa",
+      "tfidf_unigram_lr": "Negativa",
+      "tfidf_bigram_lr": "Negativa",
+      "glove_lr": "Negativa",
+      "hf_roberta": "Negativa"
+    },
+    {
+      "id": "adv_16",
+      "category": "inversion_sintactica",
+      "text": "Everyone said this was amazing, yet for me it was a total waste of money.",
+      "cleaned_text": "everyone say amazing yet total waste money",
+      "true_label": "Negativa",
+      "tfidf_unigram_lr": "Positiva",
+      "tfidf_bigram_lr": "Negativa",
+      "glove_lr": "Negativa",
+      "hf_roberta": "Negativa"
+    },
+    {
+      "id": "adv_17",
+      "category": "inversion_sintactica",
+      "text": "The build quality is solid and sturdy, although the battery life is pretty mediocre.",
+      "cleaned_text": "build quality solid sturdy although battery life pretty mediocre",
+      "true_label": "Neutral",
+      "tfidf_unigram_lr": "Positiva",
+      "tfidf_bigram_lr": "Positiva",
+      "glove_lr": "Positiva",
+      "hf_roberta": "Positiva"
+    },
+    {
+      "id": "adv_18",
+      "category": "inversion_sintactica",
+      "text": "Fast delivery and nice design, however the instructions are confusing and it is just okay.",
+      "cleaned_text": "fast delivery nice design however instruction confuse okay",
+      "true_label": "Neutral",
+      "tfidf_unigram_lr": "Neutral",
+      "tfidf_bigram_lr": "Neutral",
+      "glove_lr": "Positiva",
+      "hf_roberta": "Positiva"
+    },
+    {
+      "id": "adv_19",
+      "category": "inversion_sintactica",
+      "text": "It works fine for simple tasks, but do not expect professional performance.",
+      "cleaned_text": "work fine simple task not expect professional performance",
+      "true_label": "Neutral",
+      "tfidf_unigram_lr": "Positiva",
+      "tfidf_bigram_lr": "Positiva",
+      "glove_lr": "Positiva",
+      "hf_roberta": "Neutral"
+    },
+    {
+      "id": "adv_20",
+      "category": "inversion_sintactica",
+      "text": "The price is fair and the size is convenient, though the material feels a bit cheap.",
+      "cleaned_text": "price fair size convenient though material feel bit cheap",
+      "true_label": "Neutral",
+      "tfidf_unigram_lr": "Neutral",
+      "tfidf_bigram_lr": "Positiva",
+      "glove_lr": "Neutral",
+      "hf_roberta": "Positiva"
+    },
+    {
+      "id": "adv_21",
+      "category": "inversion_sintactica",
+      "text": "I thought it would be terrible and cheap, but it turned out to be amazing and sturdy!",
+      "cleaned_text": "thought would terrible cheap turn amazing sturdy",
+      "true_label": "Positiva",
+      "tfidf_unigram_lr": "Negativa",
+      "tfidf_bigram_lr": "Negativa",
+      "glove_lr": "Positiva",
+      "hf_roberta": "Positiva"
+    },
+    {
+      "id": "adv_22",
+      "category": "inversion_sintactica",
+      "text": "The box arrived slightly dented, however the device inside works flawlessly and I love it.",
+      "cleaned_text": "box arrive slightly dent however device inside work flawlessly love",
+      "true_label": "Positiva",
+      "tfidf_unigram_lr": "Neutral",
+      "tfidf_bigram_lr": "Neutral",
+      "glove_lr": "Negativa",
+      "hf_roberta": "Positiva"
+    },
+    {
+      "id": "adv_23",
+      "category": "inversion_sintactica",
+      "text": "At first I was skeptical because of the low price, yet the quality exceeded all my expectations.",
+      "cleaned_text": "first skeptical low price yet quality exceed expectation",
+      "true_label": "Positiva",
+      "tfidf_unigram_lr": "Positiva",
+      "tfidf_bigram_lr": "Positiva",
+      "glove_lr": "Negativa",
+      "hf_roberta": "Positiva"
+    },
+    {
+      "id": "adv_24",
+      "category": "inversion_sintactica",
+      "text": "Other brands failed me in the past, but this one is reliable, fast, and fantastic.",
+      "cleaned_text": "brand fail past one reliable fast fantastic",
+      "true_label": "Positiva",
+      "tfidf_unigram_lr": "Positiva",
+      "tfidf_bigram_lr": "Positiva",
+      "glove_lr": "Positiva",
+      "hf_roberta": "Positiva"
+    },
+    {
+      "id": "adv_25",
+      "category": "afijos_y_lexico",
+      "text": "Completely unusable and defective cable, a worthless piece of plastic.",
+      "cleaned_text": "completely unusable defective cable worthless piece plastic",
+      "true_label": "Negativa",
+      "tfidf_unigram_lr": "Negativa",
+      "tfidf_bigram_lr": "Negativa",
+      "glove_lr": "Negativa",
+      "hf_roberta": "Negativa"
+    },
+    {
+      "id": "adv_26",
+      "category": "afijos_y_lexico",
+      "text": "Overpriced, unreliable, and deeply disappointing from the very first use.",
+      "cleaned_text": "overprice unreliable deeply disappoint first use",
+      "true_label": "Negativa",
+      "tfidf_unigram_lr": "Negativa",
+      "tfidf_bigram_lr": "Negativa",
+      "glove_lr": "Negativa",
+      "hf_roberta": "Negativa"
+    },
+    {
+      "id": "adv_27",
+      "category": "afijos_y_lexico",
+      "text": "The buttons are unresponsive and the instruction manual is incomprehensible.",
+      "cleaned_text": "button unresponsive instruction manual incomprehensible",
+      "true_label": "Negativa",
+      "tfidf_unigram_lr": "Negativa",
+      "tfidf_bigram_lr": "Neutral",
+      "glove_lr": "Negativa",
+      "hf_roberta": "Negativa"
+    },
+    {
+      "id": "adv_28",
+      "category": "afijos_y_lexico",
+      "text": "Flimsy construction and careless assembly made this tool break immediately.",
+      "cleaned_text": "flimsy construction careless assembly make tool break immediately",
+      "true_label": "Negativa",
+      "tfidf_unigram_lr": "Negativa",
+      "tfidf_bigram_lr": "Negativa",
+      "glove_lr": "Negativa",
+      "hf_roberta": "Negativa"
+    },
+    {
+      "id": "adv_29",
+      "category": "afijos_y_lexico",
+      "text": "An unremarkable and underwhelming case that offers only standard protection.",
+      "cleaned_text": "unremarkable underwhelming case offer standard protection",
+      "true_label": "Neutral",
+      "tfidf_unigram_lr": "Neutral",
+      "tfidf_bigram_lr": "Positiva",
+      "glove_lr": "Neutral",
+      "hf_roberta": "Negativa"
+    },
+    {
+      "id": "adv_30",
+      "category": "afijos_y_lexico",
+      "text": "Passable quality for occasional use, neither impressive nor unacceptable.",
+      "cleaned_text": "passable quality occasional use neither impressive nor unacceptable",
+      "true_label": "Neutral",
+      "tfidf_unigram_lr": "Negativa",
+      "tfidf_bigram_lr": "Negativa",
+      "glove_lr": "Neutral",
+      "hf_roberta": "Positiva"
+    },
+    {
+      "id": "adv_31",
+      "category": "afijos_y_lexico",
+      "text": "A functional and adequate replacement part, nothing extraordinary to report.",
+      "cleaned_text": "functional adequate replacement part nothing extraordinary report",
+      "true_label": "Neutral",
+      "tfidf_unigram_lr": "Neutral",
+      "tfidf_bigram_lr": "Neutral",
+      "glove_lr": "Neutral",
+      "hf_roberta": "Neutral"
+    },
+    {
+      "id": "adv_32",
+      "category": "afijos_y_lexico",
+      "text": "Mediocre finish on the surface, though it fulfills its basic purpose adequately.",
+      "cleaned_text": "mediocre finish surface though fulfills basic purpose adequately",
+      "true_label": "Neutral",
+      "tfidf_unigram_lr": "Neutral",
+      "tfidf_bigram_lr": "Neutral",
+      "glove_lr": "Positiva",
+      "hf_roberta": "Positiva"
+    },
+    {
+      "id": "adv_33",
+      "category": "afijos_y_lexico",
+      "text": "Flawless performance and effortless setup, an indispensable gadget for daily work.",
+      "cleaned_text": "flawless performance effortless setup indispensable gadget daily work",
+      "true_label": "Positiva",
+      "tfidf_unigram_lr": "Positiva",
+      "tfidf_bigram_lr": "Positiva",
+      "glove_lr": "Positiva",
+      "hf_roberta": "Positiva"
+    },
+    {
+      "id": "adv_34",
+      "category": "afijos_y_lexico",
+      "text": "Spotless finish, noiseless operation, and outstanding durability over months.",
+      "cleaned_text": "spotless finish noiseless operation outstanding durability month",
+      "true_label": "Positiva",
+      "tfidf_unigram_lr": "Positiva",
+      "tfidf_bigram_lr": "Positiva",
+      "glove_lr": "Positiva",
+      "hf_roberta": "Positiva"
+    },
+    {
+      "id": "adv_35",
+      "category": "afijos_y_lexico",
+      "text": "Unbeatable value for money, sturdy materials, and super dependable battery.",
+      "cleaned_text": "unbeatable value money sturdy material super dependable battery",
+      "true_label": "Positiva",
+      "tfidf_unigram_lr": "Positiva",
+      "tfidf_bigram_lr": "Positiva",
+      "glove_lr": "Positiva",
+      "hf_roberta": "Positiva"
+    },
+    {
+      "id": "adv_36",
+      "category": "afijos_y_lexico",
+      "text": "Impeccable craftsmanship and hassle-free pairing right out of the box.",
+      "cleaned_text": "impeccable craftsmanship hassle free pair right box",
+      "true_label": "Positiva",
+      "tfidf_unigram_lr": "Neutral",
+      "tfidf_bigram_lr": "Negativa",
+      "glove_lr": "Positiva",
+      "hf_roberta": "Positiva"
+    }
+  ]
+}

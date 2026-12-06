@@ -29,6 +29,7 @@ data/vectorized/*
 !data/vectorized/.gitkeep
 data/external/*
 !data/external/.gitkeep
+!data/external/adversarial_test_set.csv
 
 # Modelos y checkpoints futuros
 models/*

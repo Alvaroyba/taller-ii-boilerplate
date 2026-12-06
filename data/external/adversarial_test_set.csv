@@ -1,0 +1,37 @@
+id,category,text,sentiment
+adv_01,negacion,"The product was not good at all and stopped working on the first day.",0
+adv_02,negacion,"I do not recommend this item to anyone, it is not worth the price.",0
+adv_03,negacion,"Never seen such a poorly made device, nothing works as advertised.",0
+adv_04,negacion,"Not a single part of this charger feels solid, do not buy it.",0
+adv_05,negacion,"It is not bad for the price, not great either, just average.",1
+adv_06,negacion,"Not terrible, but definitely not what I expected from the description.",1
+adv_07,negacion,"I cannot complain too much, it does the basic job without extras.",1
+adv_08,negacion,"Not the worst headphones I have owned, nor the best, just okay.",1
+adv_09,negacion,"I had no issues at all, installation could not be easier.",2
+adv_10,negacion,"Not a single flaw so far, I could not be happier with this purchase!",2
+adv_11,negacion,"Never had a smoother experience, this battery never lets me down.",2
+adv_12,negacion,"There is nothing to dislike about this screen, it is simply great.",2
+adv_13,inversion_sintactica,"I expected a great and reliable product, but it arrived completely broken and useless.",0
+adv_14,inversion_sintactica,"The box looked nice and premium, however the headphones inside sound horrible.",0
+adv_15,inversion_sintactica,"At first it worked fine for an hour, then it overheated and died completely.",0
+adv_16,inversion_sintactica,"Everyone said this was amazing, yet for me it was a total waste of money.",0
+adv_17,inversion_sintactica,"The build quality is solid and sturdy, although the battery life is pretty mediocre.",1
+adv_18,inversion_sintactica,"Fast delivery and nice design, however the instructions are confusing and it is just okay.",1
+adv_19,inversion_sintactica,"It works fine for simple tasks, but do not expect professional performance.",1
+adv_20,inversion_sintactica,"The price is fair and the size is convenient, though the material feels a bit cheap.",1
+adv_21,inversion_sintactica,"I thought it would be terrible and cheap, but it turned out to be amazing and sturdy!",2
+adv_22,inversion_sintactica,"The box arrived slightly dented, however the device inside works flawlessly and I love it.",2
+adv_23,inversion_sintactica,"At first I was skeptical because of the low price, yet the quality exceeded all my expectations.",2
+adv_24,inversion_sintactica,"Other brands failed me in the past, but this one is reliable, fast, and fantastic.",2
+adv_25,afijos_y_lexico,"Completely unusable and defective cable, a worthless piece of plastic.",0
+adv_26,afijos_y_lexico,"Overpriced, unreliable, and deeply disappointing from the very first use.",0
+adv_27,afijos_y_lexico,"The buttons are unresponsive and the instruction manual is incomprehensible.",0
+adv_28,afijos_y_lexico,"Flimsy construction and careless assembly made this tool break immediately.",0
+adv_29,afijos_y_lexico,"An unremarkable and underwhelming case that offers only standard protection.",1
+adv_30,afijos_y_lexico,"Passable quality for occasional use, neither impressive nor unacceptable.",1
+adv_31,afijos_y_lexico,"A functional and adequate replacement part, nothing extraordinary to report.",1
+adv_32,afijos_y_lexico,"Mediocre finish on the surface, though it fulfills its basic purpose adequately.",1
+adv_33,afijos_y_lexico,"Flawless performance and effortless setup, an indispensable gadget for daily work.",2
+adv_34,afijos_y_lexico,"Spotless finish, noiseless operation, and outstanding durability over months.",2
+adv_35,afijos_y_lexico,"Unbeatable value for money, sturdy materials, and super dependable battery.",2
+adv_36,afijos_y_lexico,"Impeccable craftsmanship and hassle-free pairing right out of the box.",2
